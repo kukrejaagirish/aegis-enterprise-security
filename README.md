@@ -25,27 +25,80 @@ AEGIS scores all three in one run and rolls them into **one RBI-readable grade**
 
 ---
 
-## Live terminal output
+## Operational capture
 
-### 1. Full audit — executive scorecard
+Actual output of `./aegis.py full-audit` on the bundled vulnerable sample:
 
-![AEGIS full-audit](assets/screenshot1_cli_overview.png)
+![AEGIS executive scorecard](assets/scorecard.png)
 
-### 2. Certificate Transparency brand watchdog
+<details>
+<summary><b>Full terminal transcript (all three modules)</b></summary>
 
-![AEGIS ct-watch](assets/screenshot2_ct_watchdog.png)
+```text
+   A E G I S
+   Enterprise Cyber Defense & Threat Intelligence Platform   v1.0.0
+   RBI BFSI Direction | CIS AWS v3.0 | OWASP API Top 10 | MITRE ATT&CK
 
-### 3. Cloud IAM privilege escalation auditor
+   Lead Researcher: Mr. Girish Ramesh Kukreja | Cybersecurity Researcher
+   Engagement: BFSI threat hunting | cloud attack paths | payment API hardening
 
-![AEGIS iam-audit](assets/screenshot3_iam_auditor.png)
+[+] MODULE 1: CERTIFICATE TRANSPARENCY (CT) BRAND DEFENSE WATCHDOG
+Streaming CT log ingest for typosquat, homoglyph and DGA impersonation...
 
-### 4. Fintech API & webhook tamper guard
+DOMAIN                             BRAND                      SCORE  STATUS
+----------------------------------------------------------------------------------------
+sbi-kyc-verify-update.xyz         State Bank of India        100    [CRITICAL]
+fаtаkpаy-secure-loan.cam          FatakPay Digital Lending   100    [CRITICAL]
+hdfc-netbanking-alert.top         HDFC Bank                  100    [CRITICAL]
+zerodha-trading-auth.icu          Zerodha Broking            100    [CRITICAL]
+razorpay-settlement-update.rest   Razorpay Payments          100    [CRITICAL]
+legitimate-portal-internal.corp   Generic Target             30     [MEDIUM]
+----------------------------------------------------------------------------------------
+Watchdog summary: 6 certs scored | 5 high-risk impersonation lures
 
-![AEGIS api-shield](assets/screenshot4_api_shield.png)
+[+] MODULE 2: CLOUD IAM PRIVILEGE ESCALATION & MISCONFIG AUDITOR
+Evaluating policy against CIS AWS Foundations v3.0 and MITRE ATT&CK for Cloud...
 
-### 5. Test suite — 12 / 12 passing
+Target policy: sample_configs/iam_vulnerable_policy.json
+Statements: 3 | Findings: 19 | Max CVSS: 9.4
+Compliance: FAIL (VIOLATES CIS AWS BENCHMARK 1.16 & 1.22)
 
-![AEGIS tests](assets/screenshot5_test_suite.png)
+[!] Over-permission: Statement[0]: Full administrator wildcard Action: '*'
+[!] Anonymous access: Statement[2]: public/anonymous principal
+[*] Least-privilege remediation policy generated (scoped iam:Get*/List* on own identity)
+
+[+] MODULE 3: FINTECH API SECURITY & WEBHOOK TAMPER GUARD
+HMAC-SHA256 integrity, replay window, nonce idempotency, JWT crypto audit...
+
+Webhook 1 - authentic signed callback (Rs 25,000 credit):
+  signature=True replay_safe=True -> VERIFIED_AUTHENTIC
+Webhook 2 - exact replay of the same callback:
+  replay_safe=False -> REJECT / DROP PAYLOAD (nonce already consumed)
+Webhook 3 - amount mutated 25,000 -> 99,999:
+  signature=False -> REJECT / DROP PAYLOAD
+
+JWT audit: alg=none sub=usr_researcher_001 severity=CRITICAL
+  [!] JWT-CRIT-01 Unsigned Token / alg:none Acceptance (CVSS 9.8)
+  [!] JWT-INFO-03 Expired Token (CVSS 5.3)
+  [!] JWT-MED-04 Missing Unique JWT ID (jti) (CVSS 5.0)
+
+========================================================================================
+EXECUTIVE THREAT SCORECARD & BFSI COMPLIANCE POSTURE
+========================================================================================
+ Overall security grade:      F (HIGH RISK)
+ Aggregate compliance score:  0/100
+ Active threat vectors:       28
+ RBI BFSI audit readiness:    REQUIRES IMMEDIATE ACTION
+----------------------------------------------------------------------------------------
+MODULE       THREATS   RBI CONTROL MAPPED
+CT-WATCH     5         RBI Annex-1 (3.3) Brand & Domain Protection
+IAM-AUDIT    19        RBI Annex-1 (4.2) Least Privilege & Access Control
+API-SHIELD   4         RBI Digital Payment Security Controls (2021) Ch. IV
+========================================================================================
+AEGIS run complete. Findings archived for audit evidence.
+```
+
+</details>
 
 ---
 
@@ -64,7 +117,7 @@ sample_configs/
   webhook_payload_sample.json  ₹25,000 settlement callback
   jwt_sample.txt               alg:none forged admin token
 tests/test_suite.py        12 unit tests across all four modules
-generate_screenshots.py    re-renders the screenshots from live CLI output
+generate_screenshots.py    re-renders the captures from live CLI output
 ```
 
 ### Module 1 — `ct_watchdog.py` (Certificate Transparency)
@@ -102,7 +155,7 @@ A full `"Action": "*"` statement is expanded into **every** vector it implies ra
 - **HMAC-SHA256 verification** via `hmac.compare_digest` — constant time, no short-circuit timing oracle.
 - **Replay defence** — timestamp drift window (default 300 s) plus a consumed-nonce set for idempotency.
 - **Tamper detection** — a mutated amount or merchant ID breaks the digest and the payload is rejected, not logged and processed.
-- **JWT audit** — `alg: none` acceptance (CVE-2015-9235 class), empty signature segment, weak HS256 secret brute-forced from a wordlist, missing `exp`, missing `jti`, plus base64url decoding of both header and claims for evidence.
+- **JWT audit** — `alg: none` acceptance (CVE-2015-9235 class), empty signature segment, weak HS256 secret brute-forced from a wordlist, missing `exp`, missing `jti`, plus base64url decoding of both header and claims as evidence.
 
 ### Module 4 — `threat_matrix.py`
 
@@ -131,20 +184,42 @@ cd aegis-enterprise-security
 python3 tests/test_suite.py -v
 ```
 
-Python 3.9+ and nothing else. `pip install -r requirements.txt` is only needed if you want to re-render the screenshots (Pillow).
+Python 3.9+ and nothing else. `pip install -r requirements.txt` is only needed if you want to re-render the captures (Pillow).
+
+### Test suite
+
+```text
+$ python3 tests/test_suite.py
+........test_entropy_flags_dga ... ok
+test_homoglyph_normalization ... ok
+test_legitimate_domain_has_no_brand ... ok
+test_phishing_domain_detection ... ok
+test_anonymous_principal_flagged ... ok
+test_hardened_policy_clean ... ok
+test_vulnerable_policy_detection ... ok
+test_jwt_alg_none_vulnerability ... ok
+test_tampered_payload_rejected ... ok
+test_valid_webhook_signature_accepted ... ok
+test_clean_org_scores_top_grade ... ok
+test_compromised_org_requires_action ... ok
+
+Ran 12 tests in 0.001s
+
+OK
+```
 
 ### Control case — hardened policy passes clean
 
-```bash
+```text
 $ ./aegis.py iam-audit --policy sample_configs/iam_hardened_policy.json
+Statements: 1 | Findings: 0 | Max CVSS: 0.0
 Compliance: PASS (ALIGNED WITH CIS AWS FOUNDATIONS v3.0)
-Findings: 0
 [*] No remediation required: policy already enforces least privilege.
 ```
 
-### Exit behaviour on the vulnerable sample
+### Verdict on the vulnerable sample
 
-| Module | Findings | Verdict |
+| Module | Findings | Result |
 |---|---|---|
 | CT watchdog | 5 lures / 6 certs | 5 brand-perfect fakes at score 100 |
 | IAM auditor | 19 | `FAIL (VIOLATES CIS AWS BENCHMARK 1.16 & 1.22)`, max CVSS 9.4 |
@@ -167,11 +242,11 @@ Findings: 0
 
 ## Design notes and honest limits
 
-- **Static analysis, not live cloud calls.** `iam-audit` reads a policy document. It will not discover policies for you; feed it `aws iam get-policy-version` output or your IaC.
-- **CT watchdog scores, it does not crawl.** It consumes certificate records (domain + issuer). Wire it to `crt.sh`, CertStream, or your SIEM's CT feed for live ingest — the scoring logic is the deliverable here.
+- **Static analysis, not live cloud calls.** `iam-audit` reads a policy document. Feed it `aws iam get-policy-version` output or your IaC; it will not enumerate your account for you.
+- **CT watchdog scores, it does not crawl.** It consumes certificate records (domain + issuer). Wire it to `crt.sh`, CertStream or your SIEM's CT feed for live ingest — the scoring logic is the deliverable here.
 - **Brand list is intentionally Indian-BFSI-first** (SBI, HDFC, ICICI, Axis, Kotak, FatakPay, Zerodha, Razorpay, PhonePe, Paytm, Groww). Add yours in `PROTECTED_BRANDS`.
 - **The sample data is synthetic.** Every domain, policy and token in `sample_configs/` is fabricated for demonstration. No production system was tested.
-- **JWT secret brute force is a 12-word demo list**, enough to prove the class of bug (`secret`, `changeme`, `fatakpay` …) but not a real cracking engine.
+- **JWT secret brute force is a 12-word demo list** — enough to prove the class of bug (`secret`, `changeme`, `fatakpay` …), not a real cracking engine.
 - **Defensive tooling only.** Use it on infrastructure you own or are authorised to assess.
 
 ---
