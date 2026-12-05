@@ -1,0 +1,11 @@
+{
+  "event_id": "evt_fintech_txn_984128",
+  "timestamp": 1733420000,
+  "transaction": {
+    "merchant_id": "m_fatakpay_enterprise",
+    "amount_inr": 25000.00,
+    "currency": "INR",
+    "payment_status": "SUCCESS",
+    "payer_vpa": "customer@upi"
+  }
+}
