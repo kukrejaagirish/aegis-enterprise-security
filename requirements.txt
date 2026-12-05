@@ -1,0 +1,4 @@
+# AEGIS Enterprise Cyber Defense Platform - runtime dependencies
+# Core runtime uses only the Python standard library (python >= 3.9).
+# Pillow is only needed to regenerate the terminal screenshots in assets/.
+Pillow>=10.0.0
