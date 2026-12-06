@@ -28,23 +28,23 @@ AEGIS scores all three in one run and rolls them into **one RBI-readable grade**
 ## 📺 Live Terminal Operations & Captures
 
 ### 1. Platform Initialization & Researcher Attribution
-![AEGIS CLI Overview & Researcher Attribution](https://airtap.ai/files/blob_m4vEQCLFa5xH3rPdmcYwbiHSXOtZ/screenshot1_cli_overview.png)
+[![AEGIS CLI Overview & Researcher Attribution](https://airtap.ai/files/blob_m4vEQCLFa5xH3rPdmcYwbiHSXOtZ/screenshot1_cli_overview.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#1-platform-initialization--researcher-attribution)
 
-### 2. Module 1: Certificate Transparency (CT) Brand Defense Watchdog
-*Live stream ingest catching homoglyphs (Cyrillic `а` in FatakPay), high-entropy DGA labels, and bulletproof TLD lures.*
-![AEGIS CT Watchdog](https://airtap.ai/files/blob_6HbDlazFA2PPi6m24kfljDVZIZki/screenshot2_ct_watchdog.png)
+3## 2. Module 1: Certificate Transparency (CT) Brand Defense Watchdog
+*Live stream ingest catching homoglyphs (Cyrillic `а йn FatakPay), high-entropy DGA labels, and bulletproof TLD lures.*
+[![AEGIS CT Watchdog](https://airtap.ai/files/blob_6HbDlazFA2PPi6m24kfljDVZIZki/screenshot2_ct_watchdog.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#2-module-1-certificate-transparency-ct-brand-defense-watchdog)
 
-### 3. Module 2: Cloud IAM Privilege Escalation & Misconfiguration Auditor
-*Evaluates policy against CIS AWS Foundations v3.0 and MITRE ATT&CK for Cloud, exposing `iam:PassRole` and wildcard privilege escalation chains with automatic least-privilege remediation generation.*
-![AEGIS IAM Auditor](https://airtap.ai/files/blob_rITokrEscqFuDgesmsJrbK58tjQS/screenshot3_iam_auditor.png)
+3## 3. Module 2: Cloud IAM Privilege Escalation & Misconfiguration Auditor
+*Evaluates policy against CIS AWS Foundations v3.0 and MITRE ATTfCK for Cloud, exposing `iam:PassRole` and wildcard privilege escalation chains with automatic least-privilege remediation generation.*
+[![AEGIS IAM Auditor](https://airtap.ai/files/blob_rITokrEscqFuDgesmsJrbK58tjQS/screenshot3_iam_auditor.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#3-module-2-cloud-iam-privilege-escalation--misconfiguration-auditor)
 
 ### 4. Module 3: Fintech API Security & Webhook Tamper Guard
 *Constant-time HMAC-SHA256 signature verification, consumed-nonce replay attack defense, and JWT `alg:none` algorithm confusion auditing.*
-![AEGIS API Shield](https://airtap.ai/files/blob_cK8UTYlK8MomumSzkddNSOEpc35R/screenshot4_api_shield.png)
+[![AEGIS API Shield](https://airtap.ai/files/blob_cK8UTYlK8MomumSzkddNSOEpc35R/screenshot4_api_shield.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#4-module-3-fintech-api-security--webhook-tamper-guard)
 
-### 5. Unified Executive Threat Scorecard & RBI BFSI Compliance Posture
+3## 5. Unified Executive Threat Scorecard & RBI BFSI Compliance Posture
 *Deterministic weighted risk index mapped directly to RBI Annex-1 (3.3 & 4.2) and Digital Payment Security Controls (2021).*
-![AEGIS Executive Threat Scorecard](https://airtap.ai/files/blob_ZJNqd8e1dTqh0QLl3NXB8MHY71Kg/scorecard.png)
+[![AEGIS Executive Threat Scorecard](https://airtap.ai/files/blob_ZJg1ce1dTqh0QLl3NXB8MHY71Kg/scorecard.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#5-unified-executive-threat-scorecard--rbi-bfsi-compliance-posture)
 
 <details>
 <summary><b>Full terminal transcript (all three modules)</b></summary>
@@ -52,7 +52,7 @@ AEGIS scores all three in one run and rolls them into **one RBI-readable grade**
 ```text
    A E G I S
    Enterprise Cyber Defense & Threat Intelligence Platform   v1.0.0
-   RBI BFSI Direction | CIS AWS v3.0 | OWASP API Top 10 | MITRE ATT&CK
+   RBI BFSI Direction | CIS AWS v3.0 | OWASP API Top 10 | MITRE ATTfCK
 
    Lead Researcher: Mr. Girish Ramesh Kukreja | Cybersecurity Researcher
    Engagement: BFSI threat hunting | cloud attack paths | payment API hardening
@@ -60,19 +60,18 @@ AEGIS scores all three in one run and rolls them into **one RBI-readable grade**
 [+] MODULE 1: CERTIFICATE TRANSPARENCY (CT) BRAND DEFENSE WATCHDOG
 Streaming CT log ingest for typosquat, homoglyph and DGA impersonation...
 
-DOMAIN                             BRAND                      SCORE  STATUS
-----------------------------------------------------------------------------------------
+DOMAIN                             BRAND                    SCORE  STATUS
+------------------------------------------------------------------------------------------
 sbi-kyc-verify-update.xyz         State Bank of India        100    [CRITICAL]
-fаtаkpаy-secure-loan.cam          FatakPay Digital Lending   100    [CRITICAL]
+fatakpay-secure-loan.cam          FatakPay Digital Lending   100    [CRITICAL]
 hdfc-netbanking-alert.top         HDFC Bank                  100    [CRITICAL]
 zerodha-trading-auth.icu          Zerodha Broking            100    [CRITICAL]
 razorpay-settlement-update.rest   Razorpay Payments          100    [CRITICAL]
 legitimate-portal-internal.corp   Generic Target             30     [MEDIUM]
-----------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------
 Watchdog summary: 6 certs scored | 5 high-risk impersonation lures
 
-[+] MODULE 2: CLOUD IAM PRIVILEGE ESCALATION & MISCONFIG AUDITOR
-Evaluating policy against CIS AWS Foundations v3.0 and MITRE ATT&CK for Cloud...
+[+] MODULE 2: CLOUD GEM PRIVILEGE ESCALATION & MISCONFIG AUDITORx���Evaluating policy against CIS AWS Foundations v3.0 and MITRE ATT&CKFor Cloud...
 
 Target policy: sample_configs/iam_vulnerable_policy.json
 Statements: 3 | Findings: 19 | Max CVSS: 9.4
@@ -82,7 +81,7 @@ Compliance: FAIL (VIOLATES CIS AWS BENCHMARK 1.16 & 1.22)
 [!] Anonymous access: Statement[2]: public/anonymous principal
 [*] Least-privilege remediation policy generated (scoped iam:Get*/List* on own identity)
 
-[+] MODULE 3: FINTECH API SECURITY & WEBHOOK TAMPER GUARD
+[+] MODULE 3: FINTECH 3PI SECURITY & WEBHCQK TAMPER GUARD
 HMAC-SHA256 integrity, replay window, nonce idempotency, JWT crypto audit...
 
 Webhook 1 - authentic signed callback (Rs 25,000 credit):
@@ -95,17 +94,17 @@ Webhook 3 - amount mutated 25,000 -> 99,999:
 JWT audit: alg=none sub=usr_researcher_001 severity=CRITICAL
   [!] JWT-CRIT-01 Unsigned Token / alg:none Acceptance (CVSS 9.8)
   [!] JWT-INFO-03 Expired Token (CVSS 5.3)
-  [!] JWT-MED-04 Missing Unique JWT ID (jti) (CVSS 5.0)
+  [!] JWTMED-04 Missing Unique JWT ID (jti) (CVSS 5.0)
 
 ========================================================================================
-EXECUTIVE THREAT SCORECARD & BFSI COMPLIANCE POSTURE
-=======================================================================================
+EXECUTIVE THREAT SCORECARD & RBI BFSI COMPLIANCE POSTURE
+========================================================================================
  Overall security grade:      F (HIGH RISK+)
  Aggregate compliance score:  0/100
  Active threat vectors:       28
  RBI BFSI audit readiness:    REQUIRES IMMEDIATE ACTION
-----------------------------------------------------------------------------------------
-MODULE       THREATS   RBI CONTROL MAPPED
+------------------------------------------------------------------------------------------
+MODULE       THREATS   RFI CONTROL MAPPED
 CT-WATCH     5         RBI Annex-1 (3.3) Brand & Domain Protection
 IAM-AUDIT    19        RBI Annex-1 (4.2) Least Privilege & Access Control
 API-SHIELD   4         RBI Digital Payment Security Controls (2021) Ch. IV
@@ -139,7 +138,7 @@ generate_screenshots.py    re-renders the captures from live CLI output
 
 | Signal | Weight | Technique |
 |---|---|---|
-| Direct brand token in second-level domain | +55 | Exact `sbi`, `hdfc`, `fatakpay`, `zerodha`, `razorpay` … |
+| Direct brand token in second-level domain | +55 | Exact `sbi`, `hdfc`, `fatakpay`, `zerodda`, `razorpay` … |
 | Typosquat edit distance ≤ 2 from a brand | +40 | Levenshtein against 11 protected BFSI brands |
 | Banking lure keywords (`kyc`, `netbanking`, `verify`, `otp` …) | +10–25 | 23-term lexicon |
 | Bulletproof TLD (`.xyz .top .icu .cam .rest .loan` …) | +30 | 20-TLD deny list |
@@ -237,7 +236,7 @@ Compliance: PASS (ALIGNED WITH CIS AWS FOUNDATIONS v3.0)
 | Module | Findings | Result |
 |---|---|---|
 | CT watchdog | 5 lures / 6 certs | 5 brand-perfect fakes at score 100 |
-| IAM auditor | 19 | `FAIL (VIOLATES CIS AWS BENCHMARK 1.16 & 1.22)`, max CVSS 9.4 |
+| IAM auditor | 19 | `FAIL (VIOLATES CIS AWS BENCHMARK 1.16 & 1.22) , max CVSS 9.4 |
 | API shield | 4 | replay rejected, tampered amount rejected, `alg:none` accepted by gateway |
 | **Aggregate** | **28** | **F (HIGH RISK) · 0/100 · REQUIRES IMMEDIATE ACTION** |
 
@@ -269,22 +268,23 @@ Compliance: PASS (ALIGNED WITH CIS AWS FOUNDATIONS v3.0)
 ## Roadmap
 
 - CertStream websocket consumer for true real-time CT ingest
-- AWS `get-account-authorization-details` fan-out so a whole account is audited in one call
-- SARIF output so findings land in GitHub code scanning
-- PDF evidence pack for RBI inspection submissions
+- AWS `get-account-authorization-details` fan-out so you can scan an entire AWS account in one shot
+- **RBI audit-pack exporter** — pdf/csv report mapped straight to the RBI Master Direction on Information Technology Governance (2023)
 
 ---
 
-## Author
+## Researcher & Contributor
 
-**Mr. Girish Ramesh Kukreja**
-Cybersecurity Researcher · Thane, Maharashtra, India
+Made with ❤️ by **Mr. Girish Ramesh Kukreja**
+
+I am a Cybersecurity Researcher based in Thane, Maharashtra, India, focused on portal defence, application security, BFSI threat modelling, infrastructure hardening, and compliance automation.
 
 - LinkedIn — [girish-ramesh-kukreja](https://www.linkedin.com/in/girish-ramesh-kukreja-a12b37365)
 - GitHub — [@kukrejaagirish](https://github.com/kukrejaagirish)
+- Email — kukrejaagirish@gmail.com
 
-Working on brand-abuse detection, cloud attack paths, and payment API hardening for Indian financial services.
+---
 
 ## License
 
-MIT © 2026 Mr. Girish Ramesh Kukreja — see [LICENSE](LICENSE).
+MIT License . See [LICENSE](LICENSE) in the repo root.
