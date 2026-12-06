@@ -25,11 +25,26 @@ AEGIS scores all three in one run and rolls them into **one RBI-readable grade**
 
 ---
 
-## Operational capture
+## 📺 Live Terminal Operations & Captures
 
-Actual output of `./aegis.py full-audit` on the bundled vulnerable sample:
+### 1. Platform Initialization & Researcher Attribution
+![AEGIS CLI Overview & Researcher Attribution](https://airtap.ai/files/blob_m4vEQCLFa5xH3rPdmcYwbiHSXOtZ/screenshot1_cli_overview.png)
 
-![AEGIS executive scorecard](assets/scorecard.png)
+### 2. Module 1: Certificate Transparency (CT) Brand Defense Watchdog
+*Live stream ingest catching homoglyphs (Cyrillic `а` in FatakPay), high-entropy DGA labels, and bulletproof TLD lures.*
+![AEGIS CT Watchdog](https://airtap.ai/files/blob_6HbDlazFA2PPi6m24kfljDVZIZki/screenshot2_ct_watchdog.png)
+
+### 3. Module 2: Cloud IAM Privilege Escalation & Misconfiguration Auditor
+*Evaluates policy against CIS AWS Foundations v3.0 and MITRE ATT&CK for Cloud, exposing `iam:PassRole` and wildcard privilege escalation chains with automatic least-privilege remediation generation.*
+![AEGIS IAM Auditor](https://airtap.ai/files/blob_rITokrEscqFuDgesmsJrbK58tjQS/screenshot3_iam_auditor.png)
+
+### 4. Module 3: Fintech API Security & Webhook Tamper Guard
+*Constant-time HMAC-SHA256 signature verification, consumed-nonce replay attack defense, and JWT `alg:none` algorithm confusion auditing.*
+![AEGIS API Shield](https://airtap.ai/files/blob_cK8UTYlK8MomumSzkddNSOEpc35R/screenshot4_api_shield.png)
+
+### 5. Unified Executive Threat Scorecard & RBI BFSI Compliance Posture
+*Deterministic weighted risk index mapped directly to RBI Annex-1 (3.3 & 4.2) and Digital Payment Security Controls (2021).*
+![AEGIS Executive Threat Scorecard](https://airtap.ai/files/blob_ZJNqd8e1dTqh0QLl3NXB8MHY71Kg/scorecard.png)
 
 <details>
 <summary><b>Full terminal transcript (all three modules)</b></summary>
@@ -84,8 +99,8 @@ JWT audit: alg=none sub=usr_researcher_001 severity=CRITICAL
 
 ========================================================================================
 EXECUTIVE THREAT SCORECARD & BFSI COMPLIANCE POSTURE
-========================================================================================
- Overall security grade:      F (HIGH RISK)
+=======================================================================================
+ Overall security grade:      F (HIGH RISK+)
  Aggregate compliance score:  0/100
  Active threat vectors:       28
  RBI BFSI audit readiness:    REQUIRES IMMEDIATE ACTION
