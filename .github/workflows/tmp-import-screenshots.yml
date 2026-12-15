@@ -16,10 +16,27 @@ jobs:
           curl -fsSL -o docs/images/screenshot3_iam_auditor.png "https://airtap.ai/files/blob_rITokrEscqFuDgesmsJrbK58tjQS/screenshot3_iam_auditor.png"
           curl -fsSL -o docs/images/screenshot4_api_shield.png "https://airtap.ai/files/blob_cK8UTYlK8MomumSzkddNSOEpc35R/screenshot4_api_shield.png"
           curl -fsSL -o docs/images/scorecard.png "https://raw.githubusercontent.com/kukrejaagirish/aegis-enterprise-security/main/assets/scorecard.png"
-          for f in docs/images/*.png; do file "$f"; head -c 8 "$f" | od -c | head -1; done
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A docs/images
           if git diff --cached --quiet; then echo "no image changes"; exit 0; fi
           git commit -m "docs: import terminal screenshots into docs/images"
+          git push origin HEAD:main
+      - name: Point README at the local images
+        run: |
+          set -euo pipefail
+          sed -i \
+            -e 's|https://airtap.ai/files/blob_m4vEQCLFa5xH3rPdmcYwbiHSXOtZ/screenshot1_cli_overview.png|docs/images/screenshot1_cli_overview.png|g' \
+            -e 's|https://airtap.ai/files/blob_6HbDlazFA2PPi6m24kfljDVZIZki/screenshot2_ct_watchdog.png|docs/images/screenshot2_ct_watchdog.png|g' \
+            -e 's|https://airtap.ai/files/blob_rITokrEscqFuDgesmsJrbK58tjQS/screenshot3_iam_auditor.png|docs/images/screenshot3_iam_auditor.png|g' \
+            -e 's|https://airtap.ai/files/blob_cK8UTYlK8MomumSzkddNSOEpc35R/screenshot4_api_shield.png|docs/images/screenshot4_api_shield.png|g' \
+            -e 's|https://airtap.ai/files/blob_ZJg1ce1dTqh0QLl3NXB8MHY71Kg/scorecard.png|docs/images/scorecard.png|g' \
+            README.md
+          echo "remaining airtap links: $(grep -c 'airtap.ai/files' README.md || true)"
+          grep -n 'docs/images/' README.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then echo "README unchanged"; exit 0; fi
+          git commit -m "docs: embed terminal screenshots from docs/images in README"
           git push origin HEAD:main
