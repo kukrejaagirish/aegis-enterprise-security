@@ -28,23 +28,23 @@ AEGIS scores all three in one run and rolls them into **one RBI-readable grade**
 ## 📺 Live Terminal Operations & Captures
 
 ### 1. Platform Initialization & Researcher Attribution
-[![AEGIS CLI Overview & Researcher Attribution](https://airtap.ai/files/blob_m4vEQCLFa5xH3rPdmcYwbiHSXOtZ/screenshot1_cli_overview.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#1-platform-initialization--researcher-attribution)
+[![AEGIS CLI Overview & Researcher Attribution](docs/images/screenshot1_cli_overview.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#1-platform-initialization--researcher-attribution)
 
 3## 2. Module 1: Certificate Transparency (CT) Brand Defense Watchdog
 *Live stream ingest catching homoglyphs (Cyrillic `а йn FatakPay), high-entropy DGA labels, and bulletproof TLD lures.*
-[![AEGIS CT Watchdog](https://airtap.ai/files/blob_6HbDlazFA2PPi6m24kfljDVZIZki/screenshot2_ct_watchdog.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#2-module-1-certificate-transparency-ct-brand-defense-watchdog)
+[![AEGIS CT Watchdog](docs/images/screenshot2_ct_watchdog.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#2-module-1-certificate-transparency-ct-brand-defense-watchdog)
 
 3## 3. Module 2: Cloud IAM Privilege Escalation & Misconfiguration Auditor
 *Evaluates policy against CIS AWS Foundations v3.0 and MITRE ATTfCK for Cloud, exposing `iam:PassRole` and wildcard privilege escalation chains with automatic least-privilege remediation generation.*
-[![AEGIS IAM Auditor](https://airtap.ai/files/blob_rITokrEscqFuDgesmsJrbK58tjQS/screenshot3_iam_auditor.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#3-module-2-cloud-iam-privilege-escalation--misconfiguration-auditor)
+[![AEGIS IAM Auditor](docs/images/screenshot3_iam_auditor.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#3-module-2-cloud-iam-privilege-escalation--misconfiguration-auditor)
 
 ### 4. Module 3: Fintech API Security & Webhook Tamper Guard
 *Constant-time HMAC-SHA256 signature verification, consumed-nonce replay attack defense, and JWT `alg:none` algorithm confusion auditing.*
-[![AEGIS API Shield](https://airtap.ai/files/blob_cK8UTYlK8MomumSzkddNSOEpc35R/screenshot4_api_shield.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#4-module-3-fintech-api-security--webhook-tamper-guard)
+[![AEGIS API Shield](docs/images/screenshot4_api_shield.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#4-module-3-fintech-api-security--webhook-tamper-guard)
 
 3## 5. Unified Executive Threat Scorecard & RBI BFSI Compliance Posture
 *Deterministic weighted risk index mapped directly to RBI Annex-1 (3.3 & 4.2) and Digital Payment Security Controls (2021).*
-[![AEGIS Executive Threat Scorecard](https://airtap.ai/files/blob_ZJg1ce1dTqh0QLl3NXB8MHY71Kg/scorecard.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#5-unified-executive-threat-scorecard--rbi-bfsi-compliance-posture)
+[![AEGIS Executive Threat Scorecard](docs/images/scorecard.png)](https://github.com/kukrejaagirish/aegis-enterprise-security#5-unified-executive-threat-scorecard--rbi-bfsi-compliance-posture)
 
 <details>
 <summary><b>Full terminal transcript (all three modules)</b></summary>
